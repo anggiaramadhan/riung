@@ -1,0 +1,194 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "meta": {
+    "name": "Riung Design System Tokens",
+    "version": "1.0.0",
+    "description": "Design tokens for Riung Service Hub supporting Bold Color Immersive and Clean Editorial (Light & Dark) themes."
+  },
+  "typography": {
+    "fontFamily": {
+      "sans": "\"Plus Jakarta Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "display": "\"Archivo Black\", \"Plus Jakarta Sans\", sans-serif",
+      "mono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    },
+    "scale": {
+      "displayHero": { "fontSize": "33px", "fontWeight": 400, "lineHeight": 1.05, "letterSpacing": "0.015em", "textTransform": "uppercase" },
+      "displayLogo": { "fontSize": "30px", "fontWeight": 400, "lineHeight": 1.05, "letterSpacing": "0.015em", "textTransform": "uppercase" },
+      "titleEditorial": { "fontSize": "24px", "fontWeight": 800, "lineHeight": 1.2, "letterSpacing": "-0.03em" },
+      "heroCard": { "fontSize": "20px", "fontWeight": 800, "lineHeight": 1.2, "letterSpacing": "-0.025em" },
+      "modalTitle": { "fontSize": "17px", "fontWeight": 800, "lineHeight": 1.25, "letterSpacing": "-0.02em" },
+      "bentoTitle": { "fontSize": "15px", "fontWeight": 700, "lineHeight": 1.25, "letterSpacing": "-0.02em" },
+      "cardTitle": { "fontSize": "14.5px", "fontWeight": 700, "lineHeight": 1.28, "letterSpacing": "-0.015em" },
+      "body": { "fontSize": "14.5px", "fontWeight": 400, "lineHeight": 1.55, "letterSpacing": "0em" },
+      "meta": { "fontSize": "13px", "fontWeight": 600, "lineHeight": 1.45, "letterSpacing": "0em" },
+      "caption": { "fontSize": "12px", "fontWeight": 600, "lineHeight": 1.38, "letterSpacing": "0em" },
+      "eyebrow": { "fontSize": "11px", "fontWeight": 700, "lineHeight": 1.2, "letterSpacing": "0.08em", "textTransform": "uppercase" }
+    }
+  },
+  "spacing": {
+    "xs": "4px",
+    "sm": "8px",
+    "md": "12px",
+    "lg": "16px",
+    "xl": "22px",
+    "2xl": "24px",
+    "containerEditorial": "468px",
+    "containerBold": "492px",
+    "sidebarWidth": "360px"
+  },
+  "radius": {
+    "sm": "12px",
+    "md": "18px",
+    "lg": "24px",
+    "modal": "26px",
+    "sheet": "28px",
+    "device": "44px",
+    "pill": "999px"
+  },
+  "elevation": {
+    "light": {
+      "xs": "0 1px 2px rgba(16, 18, 28, 0.04)",
+      "card": "0 1px 2px rgba(16, 18, 28, 0.04), 0 10px 26px -12px rgba(16, 18, 28, 0.09)",
+      "cardHover": "0 6px 16px rgba(16, 18, 28, 0.07), 0 18px 36px -14px rgba(16, 18, 28, 0.15)",
+      "modal": "0 24px 64px -12px rgba(10, 12, 20, 0.28)"
+    },
+    "dark": {
+      "xs": "0 1px 2px rgba(0, 0, 0, 0.35)",
+      "card": "0 2px 6px rgba(0, 0, 0, 0.28), 0 14px 32px -12px rgba(0, 0, 0, 0.55)",
+      "cardHover": "0 8px 20px rgba(0, 0, 0, 0.4), 0 20px 40px -12px rgba(0, 0, 0, 0.65)",
+      "modal": "0 28px 72px -12px rgba(0, 0, 0, 0.72)"
+    },
+    "bold": {
+      "sheet": "0 28px 72px -18px rgba(0, 0, 0, 0.45)",
+      "pill": "0 8px 22px -12px rgba(0, 0, 0, 0.45)",
+      "pillHover": "0 14px 28px -12px rgba(0, 0, 0, 0.52)"
+    }
+  },
+  "motion": {
+    "easing": {
+      "spring": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    "duration": {
+      "fast": "180ms",
+      "base": "220ms",
+      "moderate": "280ms",
+      "slow": "400ms"
+    }
+  },
+  "colors": {
+    "semantic": {
+      "verifiedEditorialLight": "#2563EB",
+      "verifiedEditorialDark": "#60A5FA",
+      "verifiedBoldGold": "#F5D061",
+      "statusGreenLight": "#16A34A",
+      "statusGreenDark": "#22C55E",
+      "ratingStar": "#F59E0B"
+    },
+    "editorialNeutral": {
+      "light": {
+        "bgPage": "#F4F3EF",
+        "surfaceCard": "#FFFFFF",
+        "surfaceSubtle": "#EBE8E0",
+        "surfaceMuted": "#F7F6F2",
+        "surfaceGlass": "rgba(255, 255, 255, 0.78)",
+        "borderSubtle": "rgba(18, 20, 28, 0.08)",
+        "borderStrong": "rgba(18, 20, 28, 0.15)",
+        "textPrimary": "#14151A",
+        "textSecondary": "#555866",
+        "textMuted": "#828594",
+        "accentInk": "#14151A",
+        "accentInkFg": "#FFFFFF"
+      },
+      "dark": {
+        "bgPage": "#0C0D11",
+        "surfaceCard": "#15171E",
+        "surfaceSubtle": "#1F222D",
+        "surfaceMuted": "#1B1D26",
+        "surfaceGlass": "rgba(22, 24, 32, 0.80)",
+        "borderSubtle": "rgba(255, 255, 255, 0.08)",
+        "borderStrong": "rgba(255, 255, 255, 0.16)",
+        "textPrimary": "#F4F5F8",
+        "textSecondary": "#A1A5B5",
+        "textMuted": "#6F7385",
+        "accentInk": "#F4F5F8",
+        "accentInkFg": "#111217"
+      }
+    },
+    "boldPalettes": {
+      "emerald-lime": {
+        "name": "Emerald & Lime",
+        "outerBg": "#153B24",
+        "sheetBg": "#014318",
+        "pillBg": "#0E6C2D",
+        "pillHover": "#147F37",
+        "tileA": "#0D6229",
+        "tileB": "#095222",
+        "displayColor": "#DCFB38",
+        "displayFg": "#082410"
+      },
+      "cobalt-volt": {
+        "name": "Cobalt & Volt",
+        "outerBg": "#0E204D",
+        "sheetBg": "#071952",
+        "pillBg": "#163794",
+        "pillHover": "#1D44B3",
+        "tileA": "#153387",
+        "tileB": "#0F2970",
+        "displayColor": "#63F5FF",
+        "displayFg": "#05163D"
+      },
+      "crimson-butter": {
+        "name": "Crimson & Gold",
+        "outerBg": "#4D0D1D",
+        "sheetBg": "#630A22",
+        "pillBg": "#8F1636",
+        "pillHover": "#A81C41",
+        "tileA": "#821431",
+        "tileB": "#70102A",
+        "displayColor": "#FFE45E",
+        "displayFg": "#3B0514"
+      },
+      "violet-acid": {
+        "name": "Violet & Acid",
+        "outerBg": "#26124D",
+        "sheetBg": "#2E0F66",
+        "pillBg": "#4B1F99",
+        "pillHover": "#5B28B5",
+        "tileA": "#451C8C",
+        "tileB": "#381575",
+        "displayColor": "#E4FF4D",
+        "displayFg": "#1C0840"
+      },
+      "tangerine-cream": {
+        "name": "Sunset Punch",
+        "outerBg": "#6B240B",
+        "sheetBg": "#942904",
+        "pillBg": "#BD3B0B",
+        "pillHover": "#D44611",
+        "tileA": "#B03609",
+        "tileB": "#9E2F07",
+        "displayColor": "#FFF0A8",
+        "displayFg": "#4A1202"
+      },
+      "obsidian-coral": {
+        "name": "Obsidian Coral",
+        "outerBg": "#17171C",
+        "sheetBg": "#0C0C10",
+        "pillBg": "#1E1F27",
+        "pillHover": "#292A35",
+        "tileA": "#1C1D24",
+        "tileB": "#16171D",
+        "displayColor": "#FF6B4A",
+        "displayFg": "#FFFFFF"
+      }
+    },
+    "editorialPalettes": {
+      "coral": { "name": "Editorial Coral", "bgPageLight": "#F4F3EF", "accentLight": "#E45735", "accentDark": "#F26C4B" },
+      "ocean": { "name": "Ocean Cobalt", "bgPageLight": "#F1F5FB", "accentLight": "#2563EB", "accentDark": "#60A5FA" },
+      "forest": { "name": "Forest Sage", "bgPageLight": "#F2F5F1", "accentLight": "#15803D", "accentDark": "#4ADE80" },
+      "violet": { "name": "Royal Violet", "bgPageLight": "#F5F3FA", "accentLight": "#7C3AED", "accentDark": "#A78BFA" },
+      "amber": { "name": "Sunset Amber", "bgPageLight": "#F8F4ED", "accentLight": "#C2590A", "accentDark": "#FBBF24" },
+      "noir": { "name": "Minimal Noir", "bgPageLight": "#F4F4F5", "accentLight": "#18181B", "accentDark": "#E4E4E7" }
+    }
+  }
+}

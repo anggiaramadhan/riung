@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riung — Design System Specimen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./options.css" />
+  <style>
+    .ds-page {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .ds-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 18px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .ds-nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ds-chip-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-card);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ds-chip-link:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .ds-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 68ch;
+    }
+
+    .ds-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-brand-soft);
+      color: var(--accent-brand);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .ds-title {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+    }
+
+    .ds-lead {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .ds-section {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .ds-section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .ds-section-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .ds-section-note {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .ds-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .ds-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .ds-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .ds-card {
+      padding: 18px;
+      border-radius: 20px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Swatch Cards */
+    .swatch-tile {
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-card);
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      transition: transform 0.2s var(--ease-spring), box-shadow 0.2s ease;
+    }
+
+    .swatch-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .swatch-color {
+      height: 76px;
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 8px 10px;
+    }
+
+    .swatch-badge {
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .swatch-info {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .swatch-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .swatch-code {
+      font-size: 11.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text-muted);
+    }
+
+    /* Bold Palette Strip Cards */
+    .bold-palette-card {
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-card);
+      color: #ffffff;
+    }
+
+    .bold-palette-display {
+      font-family: "Archivo Black", var(--font-sans);
+      font-size: 20px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+
+    .bold-palette-pill-demo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .bold-palette-hexes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .hex-pill {
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(0, 0, 0, 0.24);
+      font-size: 10.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+    }
+
+    /* Typography Rows */
+    .type-row {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .type-role {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .type-specs {
+      font-size: 11.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    /* Radius & Elevation demos */
+    .radius-box {
+      height: 64px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    /* Live Component Stage Comparison */
+    .specimen-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .specimen-stage {
+      border-radius: 26px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .specimen-stage--editorial {
+      background: var(--bg-page);
+    }
+
+    .specimen-stage--bold {
+      background: #014318;
+      color: #ffffff;
+      --bold-sheet-bg: #014318;
+      --bold-pill-bg: #0e6c2d;
+      --bold-pill-hover: #147f37;
+      --bold-pill-border: rgba(255, 255, 255, 0.1);
+      --bold-display-color: #dcfb38;
+      --bold-display-fg: #082410;
+      --bold-text: #ffffff;
+      --bold-text-soft: rgba(255, 255, 255, 0.8);
+      --hero-accent: #dcfb38;
+      --hero-cta-bg: #dcfb38;
+      --hero-cta-fg: #082410;
+      --hero-cta-hover: #ebff75;
+    }
+
+    .specimen-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.72;
+    }
+
+    @media (max-width: 820px) {
+      .ds-grid-3,
+      .ds-grid-4,
+      .specimen-split,
+      .ds-grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .type-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .type-specs {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--warm"></div>
+    <div class="ambient-orb ambient-orb--cool"></div>
+  </div>
+
+  <main class="ds-page">
+    <!-- Top Navigation -->
+    <header class="ds-topbar">
+      <div class="ds-nav-links">
+        <a href="./options.html" class="ds-chip-link">Open Options Studio</a>
+        <a href="./index.html" class="ds-chip-link">Original Page</a>
+        <a href="./design-tokens.json" class="ds-chip-link" target="_blank">design-tokens.json</a>
+      </div>
+      <div class="ds-nav-links">
+        <button type="button" class="icon-btn" id="dsThemeBtn" aria-label="Toggle light and dark theme" title="Toggle light and dark theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path><path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path><path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Intro -->
+    <section class="ds-hero">
+      <span class="ds-kicker">Riung Design System · v1.0</span>
+      <h1 class="ds-title">Dual-Style Service Hub &amp; Bold Link-in-Bio System</h1>
+      <p class="ds-lead">
+        A token-driven mobile-first UI system combining <strong>Bold Color Immersive</strong> themes (full-bleed saturated sheets, hero photography fade, electric poster display titles, tonal pills) with <strong>Clean Editorial</strong> light &amp; dark surfaces. Click any swatch or hex pill below to copy its value.
+      </p>
+    </section>
+
+    <!-- 1. Bold Color Palettes -->
+    <section class="ds-section">
+      <div class="ds-section-head">
+        <h2 class="ds-section-title">1. Bold Color Palettes</h2>
+        <p class="ds-section-note">Full-bleed saturated Linktree-inspired themes · click any hex to copy</p>
+      </div>
+      <div class="ds-grid-3" id="boldPalettesGrid"></div>
+    </section>
+
+    <!-- 2. Editorial Neutrals & Accents -->
+    <section class="ds-section">
+      <div class="ds-section-head">
+        <h2 class="ds-section-title">2. Clean Editorial Tokens</h2>
+        <p class="ds-section-note">Warm Alabaster (Light) &amp; Obsidian Slate (Dark) · toggle theme icon above</p>
+      </div>
+      <div class="ds-grid-4" id="editorialSwatchesGrid"></div>
+    </section>
+
+    <!-- 3. Typography Scale -->
+    <section class="ds-section">
+      <div class="ds-section-head">
+        <h2 class="ds-section-title">3. Typography Scale</h2>
+        <p class="ds-section-note">Archivo Black (Bold Display) + Plus Jakarta Sans (UI &amp; Body)</p>
+      </div>
+      <div class="ds-card">
+        <div class="type-row">
+          <span class="type-role">Bold Poster Display</span>
+          <span style="font-family: 'Archivo Black', sans-serif; font-size: 32px; letter-spacing: 0.015em; line-height: 1.05; text-transform: uppercase;">VERVE DIGITAL</span>
+          <span class="type-specs">33px / 400 / 1.05</span>
+        </div>
+        <div class="type-row">
+          <span class="type-role">Editorial Profile Title</span>
+          <span style="font-size: 24px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2;">Verve Digital</span>
+          <span class="type-specs">24px / 800 / -0.03em</span>
+        </div>
+        <div class="type-row">
+          <span class="type-role">Hero Card Title</span>
+          <span style="font-size: 20px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.2;">Launch Your Website in 14 Days</span>
+          <span class="type-specs">20px / 800 / -0.025em</span>
+        </div>
+        <div class="type-row">
+          <span class="type-role">Card / Link Title</span>
+          <span style="font-size: 14.5px; font-weight: 700; letter-spacing: -0.015em;">Client Case Studies &amp; Results</span>
+          <span class="type-specs">14.5px / 700 / -0.015em</span>
+        </div>
+        <div class="type-row">
+          <span class="type-role">Body / Value Prop</span>
+          <span style="font-size: 14.5px; color: var(--text-secondary);">We design, build, and launch high-converting websites and apps for growing businesses.</span>
+          <span class="type-specs">14.5px / 400 / 1.55</span>
+        </div>
+        <div class="type-row">
+          <span class="type-role">Section Eyebrow</span>
+          <span class="section-label">Explore Our Service</span>
+          <span class="type-specs">11.5px / 700 / +0.08em</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Shape, Radius & Elevation -->
+    <section class="ds-section">
+      <div class="ds-section-head">
+        <h2 class="ds-section-title">4. Border Radius &amp; Elevation</h2>
+        <p class="ds-section-note">Consistent nested curvature across inputs, cards, sheets, and pills</p>
+      </div>
+      <div class="ds-grid-4">
+        <div class="ds-card">
+          <div class="radius-box" style="border-radius: 12px;">12px</div>
+          <span class="swatch-name">--radius-sm</span>
+          <span class="swatch-code">Inputs, icons, swatches</span>
+        </div>
+        <div class="ds-card">
+          <div class="radius-box" style="border-radius: 18px;">18px</div>
+          <span class="swatch-name">--radius-md</span>
+          <span class="swatch-code">Editorial link cards</span>
+        </div>
+        <div class="ds-card">
+          <div class="radius-box" style="border-radius: 24px;">24px</div>
+          <span class="swatch-name">--radius-lg</span>
+          <span class="swatch-code">Hero, Bento, brochure</span>
+        </div>
+        <div class="ds-card">
+          <div class="radius-box" style="border-radius: 999px;">999px</div>
+          <span class="swatch-name">--radius-pill</span>
+          <span class="swatch-code">Bold pills, CTAs, badges</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Component Side-by-Side Comparison -->
+    <section class="ds-section">
+      <div class="ds-section-head">
+        <h2 class="ds-section-title">5. Component Anatomy (Bold Color vs Clean Editorial)</h2>
+        <p class="ds-section-note">Identical HTML structure styled purely via theme tokens</p>
+      </div>
+
+      <div class="specimen-split">
+        <!-- Bold Color Specimen -->
+        <div class="specimen-stage specimen-stage--bold preview-stage" data-style="bold" style="min-height: auto; align-items: stretch;">
+          <span class="specimen-label" style="color: #dcfb38;">Bold Color Style (Emerald &amp; Lime)</span>
+
+          <div class="hero-card">
+            <div class="hero-top">
+              <span class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>Free Consultation</span>
+            </div>
+            <div class="hero-body" style="max-width: 100%;">
+              <h3 class="hero-title">Launch Your Website in 14 Days</h3>
+              <p class="hero-desc">Custom UI/UX, full-stack build &amp; SEO setup.</p>
+            </div>
+            <div class="hero-footer">
+              <span class="hero-cta">Book Discovery Call →</span>
+              <span class="hero-meta">30 min · Free</span>
+            </div>
+          </div>
+
+          <a href="#specimen" class="link-card" onclick="return false;">
+            <span class="link-icon">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="7" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+            </span>
+            <span class="link-content">
+              <span class="link-title-row">
+                <span class="link-title">Our Core Services</span>
+                <span class="link-badge">Popular</span>
+              </span>
+              <p class="link-sub">Landing pages, web apps &amp; mobile UI</p>
+            </span>
+            <span class="link-arrow">↗</span>
+          </a>
+
+          <div class="trust-strip" style="margin-bottom: 0;">
+            <span class="trust-pill"><span class="trust-pill-star">★</span><strong>4.9/5</strong><span>Rating</span></span>
+            <span class="trust-pill"><strong>120+</strong><span>Launches</span></span>
+          </div>
+        </div>
+
+        <!-- Clean Editorial Specimen -->
+        <div class="specimen-stage specimen-stage--editorial">
+          <span class="specimen-label" style="color: var(--text-muted);">Clean Editorial Style (Light / Dark)</span>
+
+          <div class="hero-card">
+            <div class="hero-top">
+              <span class="hero-eyebrow"><span class="hero-eyebrow-dot"></span>Free Consultation</span>
+            </div>
+            <div class="hero-body" style="max-width: 100%;">
+              <h3 class="hero-title">Launch Your Website in 14 Days</h3>
+              <p class="hero-desc">Custom UI/UX, full-stack build &amp; SEO setup.</p>
+            </div>
+            <div class="hero-footer">
+              <span class="hero-cta">Book Discovery Call →</span>
+              <span class="hero-meta">30 min · Free</span>
+            </div>
+          </div>
+
+          <a href="#specimen" class="link-card" onclick="return false;">
+            <span class="link-icon link-icon--amber">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="7" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+            </span>
+            <span class="link-content">
+              <span class="link-title-row">
+                <span class="link-title">Our Core Services</span>
+                <span class="link-badge">Popular</span>
+              </span>
+              <p class="link-sub">Landing pages, web apps &amp; mobile UI</p>
+            </span>
+            <span class="link-arrow">↗</span>
+          </a>
+
+          <div class="trust-strip" style="margin-bottom: 0;">
+            <span class="trust-pill"><span class="trust-pill-star">★</span><strong>4.9/5</strong><span>Rating</span></span>
+            <span class="trust-pill"><strong>120+</strong><span>Launches</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    const BOLD_PALETTES = [
+      { id: "emerald-lime", name: "Emerald & Lime", outer: "#153B24", sheet: "#014318", pill: "#0E6C2D", accent: "#DCFB38", fg: "#082410" },
+      { id: "cobalt-volt", name: "Cobalt & Volt", outer: "#0E204D", sheet: "#071952", pill: "#163794", accent: "#63F5FF", fg: "#05163D" },
+      { id: "crimson-butter", name: "Crimson & Gold", outer: "#4D0D1D", sheet: "#630A22", pill: "#8F1636", accent: "#FFE45E", fg: "#3B0514" },
+      { id: "violet-acid", name: "Violet & Acid", outer: "#26124D", sheet: "#2E0F66", pill: "#4B1F99", accent: "#E4FF4D", fg: "#1C0840" },
+      { id: "tangerine-cream", name: "Sunset Punch", outer: "#6B240B", sheet: "#942904", pill: "#BD3B0B", accent: "#FFF0A8", fg: "#4A1202" },
+      { id: "obsidian-coral", name: "Obsidian Coral", outer: "#17171C", sheet: "#0C0C10", pill: "#1E1F27", accent: "#FF6B4A", fg: "#FFFFFF" },
+    ];
+
+    const EDITORIAL_SWATCHES = [
+      { name: "Page Canvas", token: "--bg-page", hex: "#F4F3EF", text: "#14151A" },
+      { name: "Card Surface", token: "--surface-card", hex: "#FFFFFF", text: "#14151A" },
+      { name: "Primary Ink", token: "--text-primary", hex: "#14151A", text: "#FFFFFF" },
+      { name: "Secondary Ink", token: "--text-secondary", hex: "#555866", text: "#FFFFFF" },
+      { name: "Editorial Coral", token: "--accent-brand", hex: "#E45735", text: "#FFFFFF" },
+      { name: "Ocean Cobalt", token: "ocean", hex: "#2563EB", text: "#FFFFFF" },
+      { name: "Forest Sage", token: "forest", hex: "#15803D", text: "#FFFFFF" },
+      { name: "Royal Violet", token: "violet", hex: "#7C3AED", text: "#FFFFFF" },
+    ];
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const r = document.getElementById("toastRegion");
+      r.innerHTML = `<div class="toast"><span class="toast-dot"></span><span>${msg}</span></div>`;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { r.innerHTML = ""; }, 2000);
+    }
+
+    async function copyHex(hex) {
+      try { await navigator.clipboard.writeText(hex); } catch {}
+      showToast(`Copied ${hex}`);
+    }
+
+    document.getElementById("boldPalettesGrid").innerHTML = BOLD_PALETTES.map((p) => `
+      <div class="bold-palette-card" style="background: ${p.sheet};">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span class="bold-palette-display" style="color:${p.accent};">${p.name}</span>
+          <a href="./options.html?preset=no-stats&palette=${p.id}" style="font-size:11px; font-weight:700; color:${p.fg}; background:${p.accent}; padding:4px 9px; border-radius:999px;">Preview</a>
+        </div>
+        <div class="bold-palette-pill-demo" style="background:${p.pill};">
+          <span>Tonal Pill Action</span>
+          <span style="color:${p.accent};">↗</span>
+        </div>
+        <div class="bold-palette-hexes">
+          <button type="button" class="hex-pill" onclick="copyHex('${p.outer}')">Outer ${p.outer}</button>
+          <button type="button" class="hex-pill" onclick="copyHex('${p.sheet}')">Sheet ${p.sheet}</button>
+          <button type="button" class="hex-pill" onclick="copyHex('${p.pill}')">Pill ${p.pill}</button>
+          <button type="button" class="hex-pill" onclick="copyHex('${p.accent}')">Accent ${p.accent}</button>
+        </div>
+      </div>
+    `).join("");
+
+    document.getElementById("editorialSwatchesGrid").innerHTML = EDITORIAL_SWATCHES.map((s) => `
+      <button type="button" class="swatch-tile" onclick="copyHex('${s.hex}')">
+        <span class="swatch-color" style="background:${s.hex};">
+          <span class="swatch-badge" style="background:rgba(0,0,0,0.22); color:${s.text};">${s.hex}</span>
+        </span>
+        <span class="swatch-info">
+          <span class="swatch-name">${s.name}</span>
+          <span class="swatch-code">${s.token}</span>
+        </span>
+      </button>
+    `).join("");
+
+    document.getElementById("dsThemeBtn").addEventListener("click", () => {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+    });
+  </script>
+</body>
+</html>
