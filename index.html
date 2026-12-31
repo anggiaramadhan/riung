@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F4F3EF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0C0D10" media="(prefers-color-scheme: dark)" />
+  <title>Verve Digital — Official Service Hub | Riung</title>
+  <meta name="description" content="Explore our digital product design, web development packages, case studies, and book a free consultation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient backdrop -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--warm"></div>
+    <div class="ambient-orb ambient-orb--cool"></div>
+  </div>
+
+  <!-- Main mobile-first service hub container -->
+  <main class="bio-shell" id="app">
+    <!-- Top floating utility bar -->
+    <header class="top-bar">
+      <button
+        type="button"
+        class="status-pill"
+        id="trackerToggleBtn"
+        aria-label="Open Riung click telemetry"
+        title="View live click analytics preview"
+      >
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="trackerPillLabel">Riung Live</span>
+        <span class="status-count" id="totalClicksBadge">0</span>
+      </button>
+
+      <div class="top-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="themeToggleBtn"
+          aria-label="Switch color theme"
+          title="Toggle light and dark theme"
+        >
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="shareBtn"
+          aria-label="Share this service page"
+          title="Share link or QR code"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+            <polyline points="16 6 12 2 8 6"></polyline>
+            <line x1="12" x2="12" y1="2" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Service Brand Header -->
+    <section class="profile-section" aria-label="Service overview">
+      <div class="brand-logo-wrap">
+        <div class="brand-logo-frame">
+          <!-- Crisp geometric service logo emblem -->
+          <svg class="brand-logo-svg" viewBox="0 0 80 80" role="img" aria-label="Verve Digital logo">
+            <defs>
+              <linearGradient id="logoBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1A1D29" />
+                <stop offset="100%" stop-color="#2D273A" />
+              </linearGradient>
+              <linearGradient id="logoAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FF7C5C" />
+                <stop offset="100%" stop-color="#E45735" />
+              </linearGradient>
+            </defs>
+            <rect width="80" height="80" rx="20" fill="url(#logoBg)" />
+            <circle cx="62" cy="18" r="14" fill="#FF7C5C" opacity="0.16" />
+            <!-- Geometric V-mark + spark node -->
+            <path d="M21 25 L34.5 56 C36.2 59.8 41.6 59.8 43.3 56 L51.5 37.5" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M46 25 L58.5 25 L52 38" fill="none" stroke="url(#logoAccent)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <span class="service-live-badge" title="Accepting new clients" aria-hidden="true"></span>
+      </div>
+
+      <div class="profile-identity">
+        <div class="profile-name-row">
+          <h1 class="profile-name" id="serviceName">Verve Digital</h1>
+          <span class="verified-badge" title="Verified business" aria-label="Verified business">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334-4.334 6.5a.749.749 0 0 1-1.041.208l-.115-.094-2.415-2.415a.749.749 0 1 1 1.06-1.06l1.77 1.767 3.825-5.74a.75.75 0 0 1 1.248.834z" />
+            </svg>
+          </span>
+        </div>
+        <p class="profile-meta" id="serviceCategory">Web Design &amp; App Engineering Service</p>
+      </div>
+
+      <p class="profile-bio" id="serviceValueProp">
+        We design, build, and launch high-converting websites and apps for growing businesses — from strategy to live launch.
+      </p>
+
+      <!-- Service Trust & Credibility Strip -->
+      <div class="trust-strip" id="trustStrip" aria-label="Service highlights"></div>
+
+      <!-- Direct Contact & Social Channels -->
+      <nav class="social-row" id="socialRow" aria-label="Official channels"></nav>
+    </section>
+
+    <!-- Bento Grid Section: Primary Service Offer + 2-Column High-Intent Actions -->
+    <section class="bento-section" aria-label="Featured service actions">
+      <div id="featuredCardSlot"></div>
+      <div class="bento-grid" id="bentoTilesSlot"></div>
+    </section>
+
+    <!-- Service Menu & Information Links -->
+    <section class="links-section" aria-labelledby="linksHeading">
+      <div class="section-header">
+        <h2 class="section-label" id="linksHeading">Explore Our Service</h2>
+        <span class="section-count" id="linksCount">5 links</span>
+      </div>
+      <div class="link-stack" id="linkStackSlot"></div>
+    </section>
+
+    <!-- Service Brochure / Rate Card Lead Capture -->
+    <section class="newsletter-card" aria-labelledby="brochureHeading">
+      <div class="newsletter-copy">
+        <div class="newsletter-eyebrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" x2="8" y1="13" y2="13"></line>
+            <line x1="16" x2="8" y1="17" y2="17"></line>
+          </svg>
+          <span>Service Deck &amp; Pricing PDF</span>
+        </div>
+        <h2 class="newsletter-title" id="brochureHeading">Get our 2026 Service Catalog</h2>
+        <p class="newsletter-desc">Receive our full capabilities overview, timelines, and package rates directly in your inbox.</p>
+      </div>
+      <form class="newsletter-form" id="brochureForm" novalidate>
+        <label for="brochureEmail" class="sr-only">Work email address</label>
+        <input
+          type="email"
+          id="brochureEmail"
+          name="email"
+          class="newsletter-input"
+          placeholder="name@company.com"
+          autocomplete="email"
+          required
+        />
+        <button type="submit" class="newsletter-submit" id="brochureSubmitBtn">Send PDF</button>
+      </form>
+      <p class="newsletter-feedback" id="brochureFeedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Operating Hours & Minimal Brand Footer -->
+    <footer class="bio-footer">
+      <p class="service-hours" id="serviceHours">Mon–Sat · 09:00–18:00 WIB · Global Remote</p>
+      <button type="button" class="powered-pill" id="footerBrandBtn">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+        </span>
+        <span>Powered by <strong>Riung</strong></span>
+      </button>
+    </footer>
+  </main>
+
+  <!-- Share & QR Code Bottom Sheet Modal -->
+  <div class="modal-backdrop" id="shareModal" hidden aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="shareModalTitle">Share service hub</h2>
+          <p class="modal-subtitle" id="shareModalSlug">riung.id/vervedigital</p>
+        </div>
+        <button type="button" class="icon-btn icon-btn--sm" id="closeShareModalBtn" aria-label="Close share dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="qr-stage">
+        <div class="qr-card" id="qrCodeContainer" aria-label="QR code for Verve Digital service page"></div>
+        <p class="qr-caption">Scan to open on mobile</p>
+      </div>
+
+      <div class="copy-bar">
+        <span class="copy-url" id="shareUrlText">https://riung.id/vervedigital</span>
+        <button type="button" class="copy-btn" id="copyLinkBtn">Copy</button>
+      </div>
+
+      <div class="share-channels">
+        <button type="button" class="channel-btn" data-share="whatsapp">
+          <span>WhatsApp</span>
+        </button>
+        <button type="button" class="channel-btn" data-share="linkedin">
+          <span>LinkedIn</span>
+        </button>
+        <button type="button" class="channel-btn" data-share="x">
+          <span>Share on X</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Click Tracker Inspector Drawer -->
+  <div class="modal-backdrop" id="trackerDrawer" hidden aria-hidden="true">
+    <div class="modal-sheet modal-sheet--wide" role="dialog" aria-modal="true" aria-labelledby="trackerModalTitle">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="trackerModalTitle">Riung Click Telemetry</h2>
+          <p class="modal-subtitle">Simulated redirect &amp; conversion clicks from this session</p>
+        </div>
+        <button type="button" class="icon-btn icon-btn--sm" id="closeTrackerBtn" aria-label="Close analytics drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="tracker-summary">
+        <div class="metric-box">
+          <span class="metric-label">Total Clicks</span>
+          <strong class="metric-value" id="metricTotalClicks">0</strong>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Top Action</span>
+          <strong class="metric-value metric-value--sm" id="metricTopLink">—</strong>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Source</span>
+          <strong class="metric-value metric-value--sm" id="metricSource">ig_bio</strong>
+        </div>
+      </div>
+
+      <div class="tracker-toggle-row">
+        <label class="switch-label" for="demoModeToggle">
+          <input type="checkbox" id="demoModeToggle" checked />
+          <span>Preview mode (log clicks without leaving page)</span>
+        </label>
+        <button type="button" class="text-danger-btn" id="resetStatsBtn">Reset</button>
+      </div>
+
+      <div class="tracker-breakdown" id="trackerBreakdown"></div>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast Feedback -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
