@@ -1,87 +1,80 @@
-# Riung — Service Hub & Link-in-Bio Prototype
+# Riung — Hybrid Go Monolith Service Hub & Link-in-Bio
 
-A zero-dependency, mobile-first link-in-bio and service hub web prototype built with semantic HTML, modern CSS custom properties, and vanilla JavaScript.
+A fast, low-memory **Hybrid Go Monolith** designed to run cleanly on a **\$5 VPS**:
 
-## Pages
+- **Public Bio Pages (`GET /:slug`)** — Server-side rendered directly by Go (`html/template`) with inline CSS variables, OpenGraph metadata, deterministic server-generated QR SVGs, and non-blocking click telemetry.
+- **Creator Studio (`GET /studio/`)** — Embedded **Vite + React + TypeScript** page builder compiled into the same single Go binary via `//go:embed`.
+- **Database** — Pure-Go **SQLite (WAL mode)** (`modernc.org/sqlite`, zero CGo, zero extra DB container) with buffered goroutine click analytics and persisted catalog lead capture.
+- **Production Deployment** — Multi-stage `Dockerfile` (~25 MB Alpine image) + `Caddyfile` for automatic HTTPS and custom domains.
 
-- **`index.html`** — Original full-featured service hub prototype for *Verve Digital* (brand header, trust stats strip, live click telemetry drawer, Bento grid, stacked service links, Service Catalog PDF lead capture, share/QR sheet, and light/dark themes).
-- **`options.html`** — Interactive layout, theme, and branding studio allowing side-by-side exploration of presets, granular section toggles, visual styles, color palettes, and hero background images.
+## Quick Start
 
-## Key Features (`options.html`)
-
-### 1. Layout Presets
-- **No Statistics** (`?preset=no-stats`) — Hides click telemetry and trust metrics for a clean public-facing page.
-- **Social Media Only** (`?preset=social-only`) — Brand identity paired with rich full-width social channel cards.
-- **Minimal Link List** (`?preset=minimal-links`) — Distraction-free stacked links with compact social icons.
-- **Hero & Quick Actions** (`?preset=conversion-hero`) — High-intent spotlight offer + 2-column Bento tiles.
-- **Digital Contact Card** (`?preset=contact-card`) — Social directory, Service Catalog PDF form, and operating hours for QR/event sharing.
-- **Full Service Hub** (`?preset=full-hub`) — All modules enabled for comparison with `index.html`.
-
-### 2. Modular Visibility Controls
-Toggle individual sections live from the desktop sidebar or mobile **Customize** drawer:
-- Live Click Counter pill & Trust Statistics Strip
-- Verified & Live availability badges
-- Brand description
-- Social Media Links display mode (**Icons**, **Full Cards**, or **Hidden**)
-- Featured Hero Card, 2-Column Bento Tiles, Service Link Stack, Catalog PDF Capture, Operating Hours, and Riung Footer badge
-
-### 3. Visual Styles & Customer Color Palettes
-- **Bold Color Style** (`style=bold`, default) — Linktree-inspired full-bleed saturated color immersion, high-contrast uppercase display typography, floating translucent top controls, bare white social icons, centered Verified row, and tonal pill link cards.
-  - Built-in palettes: `emerald-lime`, `cobalt-volt`, `crimson-butter`, `violet-acid`, `tangerine-cream`, `obsidian-coral`
-- **Clean Editorial Style** (`style=editorial`) — Airy alabaster/dark card surfaces with soft ambient glows and light/dark mode toggle.
-  - Built-in palettes: `coral`, `ocean`, `forest`, `violet`, `amber`, `noir`
-- **Custom Brand Color Picker** — Pick or enter any 6-digit hex color to automatically derive contrast-safe accents, gradients, ambient orbs, and tile tints.
-- **Link Icon Colors** — Switch between **Multi-tone** and **Brand Match** (monochrome brand-tinted icons).
-
-### 4. Header Visual Options
-- **Hero Image** (`header=image`, default) — Full-bleed background photo fading seamlessly into the page color behind the headline, with built-in **Portrait** (`cover=portrait`), **Studio** (`cover=studio`), and live local image **Upload**.
-- **Brand Logo** (`header=logo`) — Centered geometric logo emblem over an atmospheric backdrop.
-
-## URL Query Parameters
-
-Any configuration on `options.html` can be opened or shared directly via URL parameters:
-
-| Parameter | Values / Examples | Description |
-| --- | --- | --- |
-| `preset` | `no-stats`, `social-only`, `minimal-links`, `conversion-hero`, `contact-card`, `full-hub` | Active layout preset |
-| `style` | `bold` (default), `editorial` | Visual theme style |
-| `palette` | e.g. `emerald-lime`, `cobalt-volt`, `crimson-butter`, `ocean`, `forest` | Named color palette |
-| `color` | 6-char hex without `#` (e.g. `e11d8b`) | Custom generated brand color palette |
-| `header` | `image` (default), `logo` | Header visual mode |
-| `cover` | `portrait` (default), `studio` | Built-in hero background image |
-| `icons` | `multi` (default), `brand` | Multi-tone vs. brand-matched link icons |
-| `clean` | `1` | Hides the studio controls for standalone full-screen preview |
-
-**Example URLs:**
-- `options.html?preset=no-stats&palette=cobalt-volt`
-- `options.html?preset=social-only&palette=crimson-butter&clean=1`
-- `options.html?preset=no-stats&cover=studio&icons=brand`
-- `options.html?preset=minimal-links&style=editorial&palette=ocean`
-
-## Running Locally
-
-No build step or package installation is required. Serve the workspace with any static HTTP server:
-
+### 1. Build & Run Single Binary
 ```bash
-python3 -m http.server 8765 --bind 127.0.0.1
+make install-web
+make run
 ```
 
-Then open:
-- `http://127.0.0.1:8765/options.html` — Multi-option showcase & customizer
-- `http://127.0.0.1:8765/index.html` — Original single-mode service hub
+Open:
+- **Creator Studio**: `http://127.0.0.1:8080/studio/`
+- **Live Public SSR Page**: `http://127.0.0.1:8080/vervedigital`
+- **Health Check**: `http://127.0.0.1:8080/healthz`
+
+### 2. Development Mode (Hot Reload)
+Run Go API/SSR and Vite Studio side by side:
+```bash
+# Terminal 1 (Go backend on :8080)
+make dev-go
+
+# Terminal 2 (Vite dev server on :5173, proxied to :8080)
+make dev-web
+```
+
+## Architecture & Routes
+
+| Route | Handler | Description |
+| --- | --- | --- |
+| `GET /` | Go Redirect | Redirects to `/vervedigital` |
+| `GET /{slug}` | Go SSR | Public link-in-bio page rendered from SQLite |
+| `GET /studio/` | Embedded React SPA | Creator Studio (Design, Sections, Content, Insights) |
+| `GET /api/pages/{slug}` | Go JSON API | Fetch page config from SQLite |
+| `PUT /api/pages/{slug}` | Go JSON API | Save & publish page config to SQLite |
+| `POST /api/pages/{slug}/hero` | Go Multipart API | Upload custom hero background photo (`JPG/PNG/WebP`) |
+| `POST /api/pages/{slug}/clicks` | Buffered Tracker | Non-blocking click event beacon batched to SQLite |
+| `GET /api/pages/{slug}/analytics` | Go JSON API | Aggregated click summary and per-link breakdown |
+| `POST /api/pages/{slug}/leads` | Go JSON API | Persist Service Catalog PDF email leads |
+| `GET /api/pages/{slug}/leads` | Go JSON API | List captured leads for the Creator Studio |
+| `GET /internal/tls-check` | Caddy Hook | On-demand TLS check for custom domains |
 
 ## Project Structure
 
 ```text
 .
-├── index.html          # Original Riung service hub page
-├── styles.css          # Core design tokens, layout, and component styles
-├── app.js              # Data-driven renderer, QR generator, and click tracker for index.html
-├── options.html        # Multi-option studio, presets, palettes, and hero image preview
-├── options.css         # Studio controls, Bold Color & Editorial palette themes, hero cover styles
-├── options.js          # Preset engine, live color math generator, and upload/URL state sync
-├── assets/
-│   ├── hero-portrait.jpg
-│   └── hero-studio.jpg
-└── README.md
+├── cmd/riung/main.go               # Single binary entrypoint + graceful shutdown
+├── internal/
+│   ├── config/config.go            # Environment configuration
+│   ├── model/page.go               # Page, Theme, Options, Analytics, and Lead models
+│   ├── store/                      # SQLite WAL migrations, CRUD, and seed data
+│   ├── analytics/tracker.go        # Buffered channel click batcher
+│   ├── render/                     # Go SSR renderer, QR SVG, and custom palette math
+│   └── server/                     # net/http router, REST handlers, and SPA fallback
+├── web/                            # Vite + React + TypeScript Creator Studio (/studio)
+├── static/                         # Embedded public CSS, lightweight JS, and hero assets
+├── assets_embed.go                 # Root //go:embed for static/ and web/dist/
+├── prototype/                      # Preserved original static HTML/CSS/JS prototypes
+├── DESIGN_SYSTEM.md                # Full design system specification
+├── design-tokens.json              # Machine-readable W3C-style design tokens
+├── Dockerfile                      # Multi-stage static binary Docker build
+├── Caddyfile                       # Multi-site & custom-domain HTTPS reverse proxy
+└── Makefile                        # Build & dev commands
 ```
+
+## Environment Variables
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `PORT` | `8080` | HTTP listen port |
+| `BIND_ADDR` | `127.0.0.1` | Bind address (`0.0.0.0` in Docker/VPS) |
+| `DB_PATH` | `data/riung.db` | SQLite WAL database file path |
+| `UPLOAD_DIR` | `data/uploads` | Local uploaded hero image directory |
+| `BASE_URL` | `http://127.0.0.1:8080` | Public canonical URL for OG tags & QR codes |

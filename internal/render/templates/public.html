@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="{{.HTMLTheme}}"{{if .HTMLPalette}} data-palette="{{.HTMLPalette}}"{{end}}{{if .CustomRootStyle}} style="{{.CustomRootStyle}}"{{end}}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>{{.Page.Name}} — {{.Page.Category}} | Riung</title>
+  <meta name="description" content="{{.Page.Bio}}" />
+  <meta property="og:title" content="{{.Page.Name}} — {{.Page.Category}}" />
+  <meta property="og:description" content="{{.Page.Bio}}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{.PublicURL}}" />
+  <meta property="og:image" content="{{.OGImageURL}}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/public.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--warm"></div>
+    <div class="ambient-orb ambient-orb--cool"></div>
+  </div>
+
+  <div class="preview-stage" id="previewStage" data-style="{{.StageStyle}}"{{if .StageBoldPal}} data-bold-palette="{{.StageBoldPal}}"{{end}} data-header-media="{{.StageHeader}}"{{if .CustomStageCSS}} style="{{.CustomStageCSS}}"{{end}}>
+    <div class="preview-device-bezel">
+      <main class="bio-shell{{if .IsCompactPage}} is-compact-page{{end}}" id="app" data-slug="{{.Page.Slug}}" data-public-url="{{.PublicURL}}" data-icon-tone="{{.Page.Theme.IconTone}}">
+        <!-- Atmospheric Cover / Hero Background Image -->
+        <div class="bold-cover" id="boldCover" aria-hidden="true">
+          <img src="{{.HeroCoverSrc}}" alt="" class="hero-cover-img" id="heroCoverImg" style="object-position: {{.HeroCoverPos}};" />
+          <div class="bold-cover-drapes"></div>
+          <div class="bold-cover-spotlight"></div>
+          <div class="bold-cover-tint"></div>
+          <div class="bold-cover-fade"></div>
+        </div>
+
+        <!-- Top Utility Bar -->
+        <header class="top-bar{{if not .Page.Options.ShowTelemetry}} is-no-telemetry{{end}}" id="topBar">
+          <a href="/studio" class="bold-brand-icon-btn" id="boldBrandIconBtn" aria-label="Open Riung Studio" title="Edit in Riung Studio">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v18"></path><path d="m5.6 5.6 12.8 12.8"></path>
+              <path d="M3 12h18"></path><path d="m18.4 5.6-12.8 12.8"></path>
+            </svg>
+          </a>
+
+          {{if .Page.Options.ShowTelemetry}}
+          <button type="button" class="status-pill" id="trackerToggleBtn" aria-label="Open Riung click telemetry" title="View live click analytics">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Riung Live</span>
+            <span class="status-count" id="totalClicksBadge">{{.TotalClicks}}</span>
+          </button>
+          {{end}}
+
+          <div class="top-actions">
+            <button type="button" class="bold-subscribe-pill" id="boldSubscribeBtn">Book Call</button>
+
+            <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Switch color theme" title="Toggle light and dark theme">
+              <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path><path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+              </svg>
+              <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+            </button>
+
+            <button type="button" class="icon-btn" id="shareBtn" aria-label="Share this service page" title="Share link or QR code">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                <polyline points="16 6 12 2 8 6"></polyline>
+                <line x1="12" x2="12" y1="2" y2="15"></line>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Service Brand Header -->
+        <section class="profile-section" aria-label="Service overview">
+          <div class="brand-logo-wrap">
+            <div class="brand-logo-frame">
+              <svg class="brand-logo-svg" viewBox="0 0 80 80" role="img" aria-label="{{.Page.Name}} logo">
+                <defs>
+                  <linearGradient id="logoBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1A1D29" />
+                    <stop offset="100%" stop-color="#2D273A" />
+                  </linearGradient>
+                  <linearGradient id="logoAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color: var(--hero-accent)" />
+                    <stop offset="100%" style="stop-color: var(--accent-brand)" />
+                  </linearGradient>
+                </defs>
+                <rect width="80" height="80" rx="20" fill="url(#logoBg)" />
+                <circle cx="62" cy="18" r="14" style="fill: var(--hero-accent)" opacity="0.18" />
+                <path d="M21 25 L34.5 56 C36.2 59.8 41.6 59.8 43.3 56 L51.5 37.5" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M46 25 L58.5 25 L52 38" fill="none" stroke="url(#logoAccent)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            {{if .Page.Options.ShowVerifiedAndLive}}
+            <span class="service-live-badge" title="Accepting new clients" aria-hidden="true"></span>
+            {{end}}
+          </div>
+
+          <div class="profile-identity">
+            <div class="profile-name-row">
+              <h1 class="profile-name">{{.Page.Name}}</h1>
+              {{if and .Page.Verified .Page.Options.ShowVerifiedAndLive}}
+              <span class="verified-badge" title="Verified business" aria-label="Verified business">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334-4.334 6.5a.749.749 0 0 1-1.041.208l-.115-.094-2.415-2.415a.749.749 0 1 1 1.06-1.06l1.77 1.767 3.825-5.74a.75.75 0 0 1 1.248.834z" />
+                </svg>
+              </span>
+              {{end}}
+            </div>
+            <p class="profile-meta">{{.Page.Category}}</p>
+          </div>
+
+          {{if .Page.Options.ShowBio}}
+          <p class="profile-bio">{{.Page.Bio}}</p>
+          {{end}}
+
+          {{if .Page.Options.ShowTrustStats}}
+          <div class="trust-strip" aria-label="Service highlights">
+            {{range .Page.TrustMetrics}}
+            <span class="trust-pill">
+              {{if eq .Icon "star"}}<span class="trust-pill-star" aria-hidden="true">★</span>{{end}}
+              <strong>{{.Value}}</strong>
+              <span>{{.Label}}</span>
+            </span>
+            {{end}}
+          </div>
+          {{end}}
+
+          {{if eq .Page.Options.SocialMode "icons"}}
+          <nav class="social-row" aria-label="Official channels">
+            {{range .CompactChannels}}
+            <a href="{{.Href}}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="{{.Label}}" title="{{.Label}}" data-track-id="{{.ID}}" data-track-label="{{.Label}}">
+              {{icon .Icon}}
+            </a>
+            {{end}}
+          </nav>
+          {{end}}
+
+          {{if and .Page.Verified .Page.Options.ShowVerifiedAndLive}}
+          <div class="bold-verified-row">
+            <span class="bold-verified-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334-4.334 6.5a.749.749 0 0 1-1.041.208l-.115-.094-2.415-2.415a.749.749 0 1 1 1.06-1.06l1.77 1.767 3.825-5.74a.75.75 0 0 1 1.248.834z" />
+              </svg>
+            </span>
+            <span>Verified</span>
+          </div>
+          {{end}}
+        </section>
+
+        <!-- Full Social Media Cards -->
+        {{if eq .Page.Options.SocialMode "cards"}}
+        <section class="social-cards-section" aria-labelledby="socialCardsHeading">
+          <div class="section-header">
+            <h2 class="section-label" id="socialCardsHeading">Connect With Us</h2>
+            <span class="section-count">{{lenChannels .Page.Channels}} channels</span>
+          </div>
+          <div class="social-card-stack">
+            {{range .Page.Channels}}
+            <a href="{{.Href}}" class="social-card" target="_blank" rel="noopener noreferrer" data-track-id="{{.ID}}" data-track-label="{{.Label}}">
+              <span class="social-card-icon social-card-icon--{{.Icon}}">{{icon .Icon}}</span>
+              <span class="social-card-body">
+                <span class="social-card-title-row">
+                  <span class="social-card-name">{{.Label}}</span>
+                  <span class="social-card-handle">{{.Handle}}</span>
+                </span>
+                <p class="social-card-desc">{{.Desc}}</p>
+              </span>
+              <span class="link-arrow" aria-hidden="true">{{icon "arrowUpRight"}}</span>
+            </a>
+            {{end}}
+          </div>
+        </section>
+        {{end}}
+
+        <!-- Bento Section -->
+        {{if .HasAnyBento}}
+        <section class="bento-section" aria-label="Featured service actions">
+          {{if .Page.Options.ShowHero}}
+          <a href="{{.Page.Featured.Href}}" class="hero-card" target="_blank" rel="noopener noreferrer" data-track-id="{{.Page.Featured.ID}}" data-track-label="{{.Page.Featured.Title}}">
+            <svg class="hero-artwork" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="heroGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" style="stop-color: var(--hero-accent)" stop-opacity="0.52" />
+                  <stop offset="100%" style="stop-color: var(--hero-accent)" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="122" cy="72" r="76" fill="url(#heroGlow)" />
+              <rect x="64" y="34" width="108" height="74" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)" />
+              <circle cx="79" cy="48" r="3" style="fill: var(--hero-accent)" />
+              <circle cx="89" cy="48" r="3" fill="rgba(255,255,255,0.35)" />
+              <circle cx="99" cy="48" r="3" fill="rgba(255,255,255,0.2)" />
+              <path d="M78 86 L98 72 L116 79 L142 58 L156 64" style="stroke: var(--hero-accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="92" y="98" width="90" height="54" rx="14" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)" />
+              <rect x="106" y="114" width="28" height="22" rx="6" style="fill: var(--hero-tile-secondary)" />
+              <rect x="142" y="116" width="28" height="6" rx="3" fill="rgba(255,255,255,0.32)" />
+              <rect x="142" y="128" width="20" height="5" rx="2.5" fill="rgba(255,255,255,0.18)" />
+            </svg>
+            <div class="hero-top">
+              <span class="hero-eyebrow"><span class="hero-eyebrow-dot" aria-hidden="true"></span>{{.Page.Featured.Eyebrow}}</span>
+            </div>
+            <div class="hero-body">
+              <h2 class="hero-title">{{.Page.Featured.Title}}</h2>
+              <p class="hero-desc">{{.Page.Featured.Description}}</p>
+            </div>
+            <div class="hero-footer">
+              <span class="hero-cta">{{.Page.Featured.CTA}} {{icon "arrowRight"}}</span>
+              <span class="hero-meta">{{.Page.Featured.Meta}}</span>
+            </div>
+          </a>
+          {{end}}
+
+          {{if .Page.Options.ShowBento}}
+          <div class="bento-grid">
+            {{range .Page.BentoTiles}}
+            <a href="{{.Href}}" class="bento-tile bento-tile--{{.Variant}}" target="_blank" rel="noopener noreferrer" data-track-id="{{.ID}}" data-track-label="{{.Title}}">
+              <div class="bento-tile-top">
+                <span class="bento-icon">{{icon .Icon}}</span>
+                <span class="bento-tag">{{.Tag}}</span>
+              </div>
+              <div class="bento-tile-body">
+                <h3 class="bento-tile-title">{{.Title}}</h3>
+                <p class="bento-tile-sub">{{.Subtitle}}</p>
+              </div>
+            </a>
+            {{end}}
+          </div>
+          {{end}}
+        </section>
+        {{end}}
+
+        <!-- Service Link Stack -->
+        {{if .Page.Options.ShowLinks}}
+        <section class="links-section" aria-labelledby="linksHeading">
+          <div class="section-header">
+            <h2 class="section-label" id="linksHeading">Explore Our Service</h2>
+            <span class="section-count">{{lenLinks .Page.Links}} links</span>
+          </div>
+          <div class="link-stack">
+            {{range .Page.Links}}
+            <a href="{{.Href}}" class="link-card" target="_blank" rel="noopener noreferrer" data-track-id="{{.ID}}" data-track-label="{{.Title}}">
+              <span class="link-icon link-icon--{{.Tone}}">{{icon .Icon}}</span>
+              <span class="link-content">
+                <span class="link-title-row">
+                  <span class="link-title">{{.Title}}</span>
+                  {{if .Badge}}<span class="link-badge">{{.Badge}}</span>{{end}}
+                </span>
+                <p class="link-sub">{{.Subtitle}}</p>
+              </span>
+              <span class="link-arrow" aria-hidden="true">{{icon "arrowUpRight"}}</span>
+            </a>
+            {{end}}
+          </div>
+        </section>
+        {{end}}
+
+        <!-- Brochure PDF Lead Capture -->
+        {{if .Page.Options.ShowBrochure}}
+        <section class="newsletter-card" id="brochureSection" aria-labelledby="brochureHeading">
+          <div class="newsletter-copy">
+            <div class="newsletter-eyebrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" x2="8" y1="13" y2="13"></line>
+                <line x1="16" x2="8" y1="17" y2="17"></line>
+              </svg>
+              <span>Service Deck &amp; Pricing PDF</span>
+            </div>
+            <h2 class="newsletter-title" id="brochureHeading">Get our 2026 Service Catalog</h2>
+            <p class="newsletter-desc">Receive our full capabilities overview, timelines, and package rates directly in your inbox.</p>
+          </div>
+          <form class="newsletter-form" id="brochureForm" novalidate>
+            <label for="brochureEmail" class="sr-only">Work email address</label>
+            <input type="email" id="brochureEmail" name="email" class="newsletter-input" placeholder="name@company.com" autocomplete="email" required />
+            <button type="submit" class="newsletter-submit" id="brochureSubmitBtn">Send PDF</button>
+          </form>
+          <p class="newsletter-feedback" id="brochureFeedback" role="status" aria-live="polite"></p>
+        </section>
+        {{end}}
+
+        <!-- Footer -->
+        {{if .ShowFooter}}
+        <footer class="bio-footer">
+          {{if .Page.Options.ShowHours}}<p class="service-hours">{{.Page.Hours}}</p>{{end}}
+          {{if .Page.Options.ShowFooterBrand}}
+          <a href="/studio" class="powered-pill">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+              </svg>
+            </span>
+            <span>Powered by <strong>Riung</strong> · Edit in Studio</span>
+          </a>
+          {{end}}
+        </footer>
+        {{end}}
+      </main>
+    </div>
+  </div>
+
+  <!-- Share & QR Modal -->
+  <div class="modal-backdrop" id="shareModal" hidden aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="shareModalTitle">Share service hub</h2>
+          <p class="modal-subtitle">{{.DisplaySlug}}</p>
+        </div>
+        <button type="button" class="icon-btn icon-btn--sm" id="closeShareModalBtn" aria-label="Close share dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+      <div class="qr-stage">
+        <div class="qr-card" aria-label="QR code">{{.QRSvg}}</div>
+        <p class="qr-caption">Scan to open on mobile</p>
+      </div>
+      <div class="copy-bar">
+        <span class="copy-url">{{.PublicURL}}</span>
+        <button type="button" class="copy-btn" id="copyLinkBtn">Copy</button>
+      </div>
+      <div class="share-channels">
+        <button type="button" class="channel-btn" data-share="whatsapp">WhatsApp</button>
+        <button type="button" class="channel-btn" data-share="linkedin">LinkedIn</button>
+        <button type="button" class="channel-btn" data-share="x">Share on X</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Click Telemetry Drawer -->
+  <div class="modal-backdrop" id="trackerDrawer" hidden aria-hidden="true">
+    <div class="modal-sheet modal-sheet--wide" role="dialog" aria-modal="true" aria-labelledby="trackerModalTitle">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="trackerModalTitle">Riung Click Telemetry</h2>
+          <p class="modal-subtitle">Persisted SQLite analytics for /{{.Page.Slug}}</p>
+        </div>
+        <button type="button" class="icon-btn icon-btn--sm" id="closeTrackerBtn" aria-label="Close analytics drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+      <div class="tracker-summary">
+        <div class="metric-box">
+          <span class="metric-label">Total Clicks</span>
+          <strong class="metric-value" id="metricTotalClicks">{{.TotalClicks}}</strong>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Top Action</span>
+          <strong class="metric-value metric-value--sm" id="metricTopLink">—</strong>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Top Source</span>
+          <strong class="metric-value metric-value--sm" id="metricSource">direct</strong>
+        </div>
+      </div>
+      <div class="tracker-toggle-row">
+        <span>Real-time buffered SQLite events</span>
+        <button type="button" class="text-danger-btn" id="resetStatsBtn">Reset</button>
+      </div>
+      <div class="tracker-breakdown" id="trackerBreakdown"></div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <script src="/static/public.js" defer></script>
+</body>
+</html>
