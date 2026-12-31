@@ -34,11 +34,12 @@ export function LivePreview({ page, frameMode, totalClicks }: LivePreviewProps) 
     Object.assign(stageStyleVars, buildEditorialCustomVars(theme.customColor, theme.colorScheme === "dark"));
   }
 
-  const compactChannels = page.channels.filter((c) => c.compact);
-  const hasAnyBento = options.showHero || options.showBento;
-  const hasAnyContent =
-    options.socialMode !== "hidden" || hasAnyBento || options.showLinks || options.showBrochure;
-  const isCompact = !options.showHero && !options.showBento && !options.showLinks && !options.showBrochure;
+  const hasSocial = options.socialMode !== "hidden" && page.channels.length > 0;
+  const hasBentoTiles = options.showBento && page.bentoTiles.length > 0;
+  const hasAnyBento = options.showHero || hasBentoTiles;
+  const hasLinks = options.showLinks && page.links.length > 0;
+  const hasAnyContent = hasSocial || hasAnyBento || hasLinks || options.showBrochure;
+  const isCompact = !hasAnyBento && !hasLinks && !options.showBrochure;
 
   return (
     <div
@@ -84,7 +85,7 @@ export function LivePreview({ page, frameMode, totalClicks }: LivePreviewProps) 
             )}
 
             <div className="top-actions">
-              <span className="bold-subscribe-pill">Book Call</span>
+              {page.topCtaLabel && <span className="bold-subscribe-pill">{page.topCtaLabel}</span>}
               <span className="icon-btn" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
@@ -134,7 +135,7 @@ export function LivePreview({ page, frameMode, totalClicks }: LivePreviewProps) 
 
             {options.showBio && <p className="profile-bio">{page.bio}</p>}
 
-            {options.showTrustStats && (
+            {options.showTrustStats && page.trustMetrics.length > 0 && (
               <div className="trust-strip">
                 {page.trustMetrics.map((m, idx) => (
                   <span className="trust-pill" key={idx}>
@@ -146,9 +147,9 @@ export function LivePreview({ page, frameMode, totalClicks }: LivePreviewProps) 
               </div>
             )}
 
-            {options.socialMode === "icons" && (
+            {options.socialMode === "icons" && page.channels.length > 0 && (
               <nav className="social-row">
-                {compactChannels.map((c) => (
+                {page.channels.map((c) => (
                   <span key={c.id} className="social-link" title={c.label}>
                     <Icon name={c.icon} />
                   </span>
@@ -168,10 +169,10 @@ export function LivePreview({ page, frameMode, totalClicks }: LivePreviewProps) 
             )}
           </section>
 
-          {options.socialMode === "cards" && (
+          {options.socialMode === "cards" && page.channels.length > 0 && (
             <section className="social-cards-section">
               <div className="section-header">
-                <h2 className="section-label">Connect With Us</h2>
+                <h2 className="section-label">{page.socialHeading || "Connect With Us"}</h2>
                 <span className="section-count">{page.channels.length} channels</span>
               </div>
               <div className="social-card-stack">
@@ -235,7 +236,7 @@ export function LivePreview({ page, frameMode, totalClicks }: LivePreviewProps) 
                 </div>
               )}
 
-              {options.showBento && (
+              {hasBentoTiles && (
                 <div className="bento-grid">
                   {page.bentoTiles.map((tile) => (
                     <div key={tile.id} className={`bento-tile bento-tile--${tile.variant}`}>
@@ -254,10 +255,10 @@ export function LivePreview({ page, frameMode, totalClicks }: LivePreviewProps) 
             </section>
           )}
 
-          {options.showLinks && (
+          {hasLinks && (
             <section className="links-section">
               <div className="section-header">
-                <h2 className="section-label">Explore Our Service</h2>
+                <h2 className="section-label">{page.linksHeading || "Explore Our Service"}</h2>
                 <span className="section-count">{page.links.length} links</span>
               </div>
               <div className="link-stack">
@@ -281,13 +282,15 @@ export function LivePreview({ page, frameMode, totalClicks }: LivePreviewProps) 
           {options.showBrochure && (
             <section className="newsletter-card">
               <div className="newsletter-copy">
-                <div className="newsletter-eyebrow"><span>Service Deck &amp; Pricing PDF</span></div>
-                <h2 className="newsletter-title">Get our 2026 Service Catalog</h2>
-                <p className="newsletter-desc">Receive our full capabilities overview, timelines, and package rates directly in your inbox.</p>
+                {page.brochure.eyebrow && (
+                  <div className="newsletter-eyebrow"><span>{page.brochure.eyebrow}</span></div>
+                )}
+                <h2 className="newsletter-title">{page.brochure.title}</h2>
+                <p className="newsletter-desc">{page.brochure.description}</p>
               </div>
               <div className="newsletter-form">
-                <input type="email" className="newsletter-input" placeholder="name@company.com" readOnly />
-                <button type="button" className="newsletter-submit">Send PDF</button>
+                <input type="email" className="newsletter-input" placeholder={page.brochure.placeholder} readOnly />
+                <button type="button" className="newsletter-submit">{page.brochure.buttonText}</button>
               </div>
             </section>
           )}
@@ -295,7 +298,7 @@ export function LivePreview({ page, frameMode, totalClicks }: LivePreviewProps) 
           {!hasAnyContent && (
             <section className="empty-preview-card">
               <p className="empty-preview-title">No content blocks visible</p>
-              <p className="empty-preview-desc">Enable at least one section or choose a preset in the sidebar.</p>
+              <p className="empty-preview-desc">Add items or enable a section from the Content / Sections tabs.</p>
             </section>
           )}
 

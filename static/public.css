@@ -381,6 +381,7 @@ button {
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.2;
+  color: var(--text-primary);
 }
 
 .verified-badge {
@@ -622,6 +623,10 @@ button {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+}
+
+.bento-grid:has(> :only-child) {
+  grid-template-columns: 1fr;
 }
 
 .bento-tile {
@@ -1698,28 +1703,6 @@ button {
 
 
 
-/* Standalone public page stage layout */
-.preview-stage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  min-height: 100dvh;
-  width: 100%;
-  position: relative;
-  z-index: 1;
-}
-.preview-device-bezel {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.preview-device-notch {
-  display: none;
-}
-
-
 /* ==========================================================================
    Preview Stage & Optional Phone Bezel
    ========================================================================== */
@@ -1730,7 +1713,19 @@ button {
   align-items: center;
   justify-content: flex-start;
   min-height: 100dvh;
+  width: 100%;
+  position: relative;
+  z-index: 1;
   padding: 12px 16px 32px;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.preview-stage[data-style="editorial"] {
+  background-image:
+    radial-gradient(circle 280px at 28% 0%, var(--bg-orb-warm) 0%, transparent 72%),
+    radial-gradient(circle 300px at 74% 4%, var(--bg-orb-cool) 0%, transparent 72%);
 }
 
 .preview-device-bezel {
@@ -1783,6 +1778,7 @@ button {
   overflow-y: auto;
   border-radius: 34px;
   background: var(--bg-page);
+  color: var(--text-primary);
   padding: 44px 16px 32px;
   border: 1px solid var(--border-subtle);
 }
@@ -1893,6 +1889,7 @@ button {
 /* Clean Editorial Style + Hero Image: full-bleed rounded editorial banner fading cleanly into page */
 .preview-stage[data-style="editorial"][data-header-media="image"] .bio-shell {
   overflow: hidden;
+  border-radius: 26px;
 }
 
 .preview-stage[data-style="editorial"][data-header-media="image"] .bold-cover {
@@ -1901,10 +1898,10 @@ button {
   top: 0;
   left: 0;
   right: 0;
-  height: 310px;
+  height: 368px;
   pointer-events: none;
   z-index: 0;
-  border-radius: 0 0 28px 28px;
+  border-radius: 26px 26px 0 0;
   overflow: hidden;
 }
 
@@ -1922,10 +1919,11 @@ button {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.24) 0%,
-    rgba(0, 0, 0, 0) 32%,
-    color-mix(in srgb, var(--bg-page) 60%, transparent) 78%,
-    var(--bg-page) 100%
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(0, 0, 0, 0) 26%,
+    rgba(0, 0, 0, 0) 56%,
+    color-mix(in srgb, var(--bg-page) 70%, transparent) 80%,
+    var(--bg-page) 98%
   );
 }
 
@@ -1939,7 +1937,7 @@ button {
 }
 
 .preview-stage[data-style="editorial"][data-header-media="image"] .profile-section {
-  padding-top: 186px;
+  padding-top: 258px;
 }
 
 @media (max-width: 480px) {

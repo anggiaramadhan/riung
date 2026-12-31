@@ -87,12 +87,9 @@ func New() (*Renderer, error) {
 func (r *Renderer) RenderPublicPage(page *model.Page, baseURL string, totalClicks int) ([]byte, error) {
 	publicURL := strings.TrimRight(baseURL, "/") + "/" + page.Slug
 
-	var compact []model.SocialChannel
-	for _, c := range page.Channels {
-		if c.Compact {
-			compact = append(compact, c)
-		}
-	}
+	// Show all configured channels in both Icon Row and Full Cards modes
+	// so adding/removing channels in Studio always reflects immediately.
+	compact := page.Channels
 
 	heroSrc := "/static/assets/hero-portrait.jpg"
 	heroPos := "center 28%"
@@ -140,9 +137,11 @@ func (r *Renderer) RenderPublicPage(page *model.Page, baseURL string, totalClick
 		}
 	}
 
-	hasAnyBento := page.Options.ShowHero || page.Options.ShowBento
-	hasAnyContent := page.Options.SocialMode != "hidden" || hasAnyBento || page.Options.ShowLinks || page.Options.ShowBrochure
-	isCompact := !page.Options.ShowHero && !page.Options.ShowBento && !page.Options.ShowLinks && !page.Options.ShowBrochure
+	hasAnyBento := page.Options.ShowHero || (page.Options.ShowBento && len(page.BentoTiles) > 0)
+	hasSocial := page.Options.SocialMode != "hidden" && len(page.Channels) > 0
+	hasLinks := page.Options.ShowLinks && len(page.Links) > 0
+	hasAnyContent := hasSocial || hasAnyBento || hasLinks || page.Options.ShowBrochure
+	isCompact := !hasAnyBento && !hasLinks && !page.Options.ShowBrochure
 
 	ogImg := strings.TrimRight(baseURL, "/") + heroSrc
 

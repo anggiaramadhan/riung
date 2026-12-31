@@ -48,6 +48,14 @@ type ServiceLink struct {
 	Href     string `json:"href"`
 }
 
+type BrochureConfig struct {
+	Eyebrow     string `json:"eyebrow"`
+	Title       string `json:"title"`
+	Description string `json:"description"`
+	Placeholder string `json:"placeholder"`
+	ButtonText  string `json:"buttonText"`
+}
+
 type ThemeConfig struct {
 	StyleMode     string `json:"styleMode"`     // "bold" | "editorial"
 	PaletteID     string `json:"paletteId"`     // named palette or "custom"
@@ -74,20 +82,24 @@ type SectionOptions struct {
 }
 
 type Page struct {
-	Slug         string          `json:"slug"`
-	Name         string          `json:"name"`
-	Category     string          `json:"category"`
-	Bio          string          `json:"bio"`
-	Hours        string          `json:"hours"`
-	Verified     bool            `json:"verified"`
-	TrustMetrics []TrustMetric   `json:"trustMetrics"`
-	Channels     []SocialChannel `json:"channels"`
-	Featured     FeaturedOffer   `json:"featured"`
-	BentoTiles   []BentoTile     `json:"bentoTiles"`
-	Links        []ServiceLink   `json:"links"`
-	Theme        ThemeConfig     `json:"theme"`
-	Options      SectionOptions  `json:"options"`
-	UpdatedAt    time.Time       `json:"updatedAt"`
+	Slug          string          `json:"slug"`
+	Name          string          `json:"name"`
+	Category      string          `json:"category"`
+	Bio           string          `json:"bio"`
+	Hours         string          `json:"hours"`
+	Verified      bool            `json:"verified"`
+	TopCtaLabel   string          `json:"topCtaLabel"`
+	SocialHeading string          `json:"socialHeading"`
+	LinksHeading  string          `json:"linksHeading"`
+	TrustMetrics  []TrustMetric   `json:"trustMetrics"`
+	Channels      []SocialChannel `json:"channels"`
+	Featured      FeaturedOffer   `json:"featured"`
+	BentoTiles    []BentoTile     `json:"bentoTiles"`
+	Links         []ServiceLink   `json:"links"`
+	Brochure      BrochureConfig  `json:"brochure"`
+	Theme         ThemeConfig     `json:"theme"`
+	Options       SectionOptions  `json:"options"`
+	UpdatedAt     time.Time       `json:"updatedAt"`
 }
 
 type ClickEvent struct {

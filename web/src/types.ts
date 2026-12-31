@@ -44,6 +44,14 @@ export interface ServiceLink {
   href: string;
 }
 
+export interface BrochureConfig {
+  eyebrow: string;
+  title: string;
+  description: string;
+  placeholder: string;
+  buttonText: string;
+}
+
 export interface ThemeConfig {
   styleMode: "bold" | "editorial";
   paletteId: string;
@@ -76,11 +84,15 @@ export interface Page {
   bio: string;
   hours: string;
   verified: boolean;
+  topCtaLabel: string;
+  socialHeading: string;
+  linksHeading: string;
   trustMetrics: TrustMetric[];
   channels: SocialChannel[];
   featured: FeaturedOffer;
   bentoTiles: BentoTile[];
   links: ServiceLink[];
+  brochure: BrochureConfig;
   theme: ThemeConfig;
   options: SectionOptions;
   updatedAt?: string;

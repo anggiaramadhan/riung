@@ -114,7 +114,41 @@ func (s *Store) GetPageBySlug(ctx context.Context, slug string) (*model.Page, er
 	}
 	page.Slug = slug
 	page.UpdatedAt = updatedAt
+	applyPageDefaults(&page)
 	return &page, nil
+}
+
+func applyPageDefaults(page *model.Page) {
+	if page.TrustMetrics == nil {
+		page.TrustMetrics = []model.TrustMetric{}
+	}
+	if page.Channels == nil {
+		page.Channels = []model.SocialChannel{}
+	}
+	if page.BentoTiles == nil {
+		page.BentoTiles = []model.BentoTile{}
+	}
+	if page.Links == nil {
+		page.Links = []model.ServiceLink{}
+	}
+	if page.SocialHeading == "" {
+		page.SocialHeading = "Connect With Us"
+	}
+	if page.LinksHeading == "" {
+		page.LinksHeading = "Explore Our Service"
+	}
+	if page.TopCtaLabel == "" {
+		page.TopCtaLabel = "Book Call"
+	}
+	if page.Brochure.Title == "" && page.Brochure.Eyebrow == "" && page.Brochure.ButtonText == "" {
+		page.Brochure = model.BrochureConfig{
+			Eyebrow:     "Service Deck & Pricing PDF",
+			Title:       "Get our 2026 Service Catalog",
+			Description: "Receive our full capabilities overview, timelines, and package rates directly in your inbox.",
+			Placeholder: "name@company.com",
+			ButtonText:  "Send PDF",
+		}
+	}
 }
 
 func (s *Store) ListSlugs(ctx context.Context) ([]string, error) {

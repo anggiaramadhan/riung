@@ -52,7 +52,9 @@
           {{end}}
 
           <div class="top-actions">
-            <button type="button" class="bold-subscribe-pill" id="boldSubscribeBtn">Book Call</button>
+            {{if .Page.TopCtaLabel}}
+            <button type="button" class="bold-subscribe-pill" id="boldSubscribeBtn">{{.Page.TopCtaLabel}}</button>
+            {{end}}
 
             <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Switch color theme" title="Toggle light and dark theme">
               <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -120,7 +122,7 @@
           <p class="profile-bio">{{.Page.Bio}}</p>
           {{end}}
 
-          {{if .Page.Options.ShowTrustStats}}
+          {{if and .Page.Options.ShowTrustStats (gt (len .Page.TrustMetrics) 0)}}
           <div class="trust-strip" aria-label="Service highlights">
             {{range .Page.TrustMetrics}}
             <span class="trust-pill">
@@ -132,7 +134,7 @@
           </div>
           {{end}}
 
-          {{if eq .Page.Options.SocialMode "icons"}}
+          {{if and (eq .Page.Options.SocialMode "icons") (gt (len .CompactChannels) 0)}}
           <nav class="social-row" aria-label="Official channels">
             {{range .CompactChannels}}
             <a href="{{.Href}}" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="{{.Label}}" title="{{.Label}}" data-track-id="{{.ID}}" data-track-label="{{.Label}}">
@@ -155,10 +157,10 @@
         </section>
 
         <!-- Full Social Media Cards -->
-        {{if eq .Page.Options.SocialMode "cards"}}
+        {{if and (eq .Page.Options.SocialMode "cards") (gt (len .Page.Channels) 0)}}
         <section class="social-cards-section" aria-labelledby="socialCardsHeading">
           <div class="section-header">
-            <h2 class="section-label" id="socialCardsHeading">Connect With Us</h2>
+            <h2 class="section-label" id="socialCardsHeading">{{.Page.SocialHeading}}</h2>
             <span class="section-count">{{lenChannels .Page.Channels}} channels</span>
           </div>
           <div class="social-card-stack">
@@ -216,7 +218,7 @@
           </a>
           {{end}}
 
-          {{if .Page.Options.ShowBento}}
+          {{if and .Page.Options.ShowBento (gt (len .Page.BentoTiles) 0)}}
           <div class="bento-grid">
             {{range .Page.BentoTiles}}
             <a href="{{.Href}}" class="bento-tile bento-tile--{{.Variant}}" target="_blank" rel="noopener noreferrer" data-track-id="{{.ID}}" data-track-label="{{.Title}}">
@@ -236,10 +238,10 @@
         {{end}}
 
         <!-- Service Link Stack -->
-        {{if .Page.Options.ShowLinks}}
+        {{if and .Page.Options.ShowLinks (gt (len .Page.Links) 0)}}
         <section class="links-section" aria-labelledby="linksHeading">
           <div class="section-header">
-            <h2 class="section-label" id="linksHeading">Explore Our Service</h2>
+            <h2 class="section-label" id="linksHeading">{{.Page.LinksHeading}}</h2>
             <span class="section-count">{{lenLinks .Page.Links}} links</span>
           </div>
           <div class="link-stack">
@@ -264,6 +266,7 @@
         {{if .Page.Options.ShowBrochure}}
         <section class="newsletter-card" id="brochureSection" aria-labelledby="brochureHeading">
           <div class="newsletter-copy">
+            {{if .Page.Brochure.Eyebrow}}
             <div class="newsletter-eyebrow">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
@@ -271,15 +274,16 @@
                 <line x1="16" x2="8" y1="13" y2="13"></line>
                 <line x1="16" x2="8" y1="17" y2="17"></line>
               </svg>
-              <span>Service Deck &amp; Pricing PDF</span>
+              <span>{{.Page.Brochure.Eyebrow}}</span>
             </div>
-            <h2 class="newsletter-title" id="brochureHeading">Get our 2026 Service Catalog</h2>
-            <p class="newsletter-desc">Receive our full capabilities overview, timelines, and package rates directly in your inbox.</p>
+            {{end}}
+            <h2 class="newsletter-title" id="brochureHeading">{{.Page.Brochure.Title}}</h2>
+            <p class="newsletter-desc">{{.Page.Brochure.Description}}</p>
           </div>
           <form class="newsletter-form" id="brochureForm" novalidate>
             <label for="brochureEmail" class="sr-only">Work email address</label>
-            <input type="email" id="brochureEmail" name="email" class="newsletter-input" placeholder="name@company.com" autocomplete="email" required />
-            <button type="submit" class="newsletter-submit" id="brochureSubmitBtn">Send PDF</button>
+            <input type="email" id="brochureEmail" name="email" class="newsletter-input" placeholder="{{.Page.Brochure.Placeholder}}" autocomplete="email" required />
+            <button type="submit" class="newsletter-submit" id="brochureSubmitBtn">{{.Page.Brochure.ButtonText}}</button>
           </form>
           <p class="newsletter-feedback" id="brochureFeedback" role="status" aria-live="polite"></p>
         </section>

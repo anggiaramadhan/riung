@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import type { AnalyticsSummary, Lead, Page, ServiceLink } from "./types";
+import type { AnalyticsSummary, Lead, Page } from "./types";
 import { fetchAnalytics, fetchLeads, fetchPage, resetAnalytics, savePage, uploadHeroImage } from "./api";
 import {
   BOLD_PALETTES,
@@ -9,6 +9,7 @@ import {
   normalizeHex,
 } from "./palettes";
 import { LivePreview } from "./LivePreview";
+import { ContentEditor } from "./ContentEditor";
 import "./studio.css";
 
 type StudioTab = "design" | "sections" | "content" | "insights";
@@ -109,28 +110,6 @@ export function App() {
       )
     )?.id || "custom";
 
-  const addNewLink = () => {
-    const newLink: ServiceLink = {
-      id: `link-${Date.now()}`,
-      title: "New Service Link",
-      subtitle: "Short description for visitors",
-      icon: "globe",
-      tone: "sky",
-      href: "https://example.com",
-    };
-    updatePage((p) => ({ ...p, links: [...p.links, newLink] }));
-  };
-
-  const moveLink = (idx: number, dir: -1 | 1) => {
-    updatePage((p) => {
-      const next = [...p.links];
-      const target = idx + dir;
-      if (target < 0 || target >= next.length) return p;
-      [next[idx], next[target]] = [next[target], next[idx]];
-      return { ...p, links: next };
-    });
-  };
-
   return (
     <div className="studio-root">
       <aside className="studio-sidebar">
@@ -174,32 +153,40 @@ export function App() {
                   <button
                     type="button"
                     className={`seg-pill${page.theme.styleMode === "bold" ? " is-active" : ""}`}
-                    onClick={() =>
+                    onClick={() => {
+                      const nextPal = page.theme.paletteId === "custom" ? "custom" : "emerald-lime";
+                      const nextHex = nextPal === "custom" ? page.theme.customColor : "#0E6C2D";
+                      setHexDraft(nextHex);
                       updatePage((p) => ({
                         ...p,
                         theme: {
                           ...p.theme,
                           styleMode: "bold",
-                          paletteId: p.theme.paletteId === "custom" ? "custom" : "emerald-lime",
+                          paletteId: nextPal,
+                          customColor: nextHex,
                         },
-                      }))
-                    }
+                      }));
+                    }}
                   >
                     Bold Color
                   </button>
                   <button
                     type="button"
                     className={`seg-pill${page.theme.styleMode === "editorial" ? " is-active" : ""}`}
-                    onClick={() =>
+                    onClick={() => {
+                      const nextPal = page.theme.paletteId === "custom" ? "custom" : "coral";
+                      const nextHex = nextPal === "custom" ? page.theme.customColor : "#E45735";
+                      setHexDraft(nextHex);
                       updatePage((p) => ({
                         ...p,
                         theme: {
                           ...p.theme,
                           styleMode: "editorial",
-                          paletteId: p.theme.paletteId === "custom" ? "custom" : "coral",
+                          paletteId: nextPal,
+                          customColor: nextHex,
                         },
-                      }))
-                    }
+                      }));
+                    }}
                   >
                     Clean Editorial
                   </button>
@@ -412,103 +399,7 @@ export function App() {
             </>
           )}
 
-          {tab === "content" && (
-            <>
-              <div className="studio-block">
-                <span className="studio-label">Brand Identity</span>
-                <div className="field-group">
-                  <label className="field-label">Display Name</label>
-                  <input
-                    className="field-input"
-                    value={page.name}
-                    onChange={(e) => updatePage((p) => ({ ...p, name: e.target.value }))}
-                  />
-                </div>
-                <div className="field-group">
-                  <label className="field-label">Category / Subtitle</label>
-                  <input
-                    className="field-input"
-                    value={page.category}
-                    onChange={(e) => updatePage((p) => ({ ...p, category: e.target.value }))}
-                  />
-                </div>
-                <div className="field-group">
-                  <label className="field-label">Bio / Value Proposition</label>
-                  <textarea
-                    className="field-textarea"
-                    value={page.bio}
-                    onChange={(e) => updatePage((p) => ({ ...p, bio: e.target.value }))}
-                  />
-                </div>
-                <div className="field-group">
-                  <label className="field-label">Operating Hours</label>
-                  <input
-                    className="field-input"
-                    value={page.hours}
-                    onChange={(e) => updatePage((p) => ({ ...p, hours: e.target.value }))}
-                  />
-                </div>
-              </div>
-
-              <div className="studio-block">
-                <div className="studio-label-row">
-                  <span className="studio-label">Service Links ({page.links.length})</span>
-                  <button type="button" className="mini-btn" onClick={addNewLink}>+ Add Link</button>
-                </div>
-
-                {page.links.map((link, idx) => (
-                  <div key={link.id} className="link-editor-card">
-                    <input
-                      className="field-input"
-                      placeholder="Link title"
-                      value={link.title}
-                      onChange={(e) =>
-                        updatePage((p) => ({
-                          ...p,
-                          links: p.links.map((l, i) => (i === idx ? { ...l, title: e.target.value } : l)),
-                        }))
-                      }
-                    />
-                    <input
-                      className="field-input"
-                      placeholder="Subtitle"
-                      value={link.subtitle}
-                      onChange={(e) =>
-                        updatePage((p) => ({
-                          ...p,
-                          links: p.links.map((l, i) => (i === idx ? { ...l, subtitle: e.target.value } : l)),
-                        }))
-                      }
-                    />
-                    <input
-                      className="field-input"
-                      placeholder="https://..."
-                      value={link.href}
-                      onChange={(e) =>
-                        updatePage((p) => ({
-                          ...p,
-                          links: p.links.map((l, i) => (i === idx ? { ...l, href: e.target.value } : l)),
-                        }))
-                      }
-                    />
-                    <div className="link-editor-actions">
-                      <div style={{ display: "flex", gap: 4 }}>
-                        <button type="button" className="mini-btn" onClick={() => moveLink(idx, -1)}>↑</button>
-                        <button type="button" className="mini-btn" onClick={() => moveLink(idx, 1)}>↓</button>
-                      </div>
-                      <button
-                        type="button"
-                        className="mini-btn mini-btn--danger"
-                        onClick={() => updatePage((p) => ({ ...p, links: p.links.filter((_, i) => i !== idx) }))}
-                      >
-                        Remove
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </>
-          )}
+          {tab === "content" && <ContentEditor page={page} updatePage={updatePage} />}
 
           {tab === "insights" && (
             <>

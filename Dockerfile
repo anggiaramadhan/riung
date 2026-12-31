@@ -3,6 +3,7 @@ FROM oven/bun:1-alpine AS web-builder
 WORKDIR /src/web
 COPY web/package.json ./
 RUN bun install
+COPY static/public.css /src/static/public.css
 COPY web/ ./
 RUN bun run build
 

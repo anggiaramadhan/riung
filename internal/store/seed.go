@@ -9,12 +9,15 @@ import (
 
 func DefaultPage() *model.Page {
 	return &model.Page{
-		Slug:     "vervedigital",
-		Name:     "Verve Digital",
-		Category: "Web Design & App Engineering Service",
-		Bio:      "We design, build, and launch high-converting websites and apps for growing businesses — from strategy to live launch.",
-		Hours:    "Mon–Sat · 09:00–18:00 WIB · Global Remote",
-		Verified: true,
+		Slug:          "vervedigital",
+		Name:          "Verve Digital",
+		Category:      "Web Design & App Engineering Service",
+		Bio:           "We design, build, and launch high-converting websites and apps for growing businesses — from strategy to live launch.",
+		Hours:         "Mon–Sat · 09:00–18:00 WIB · Global Remote",
+		Verified:      true,
+		TopCtaLabel:   "Book Call",
+		SocialHeading: "Connect With Us",
+		LinksHeading:  "Explore Our Service",
 		TrustMetrics: []model.TrustMetric{
 			{Icon: "star", Value: "4.9/5", Label: "Rating"},
 			{Value: "120+", Label: "Launches"},
@@ -49,6 +52,13 @@ func DefaultPage() *model.Page {
 			{ID: "link-quote", Title: "Request a Custom Quote", Subtitle: "Share your scope and get an estimate within 24h", Badge: "Fast", Icon: "clipboard", Tone: "violet", Href: "https://example.com/quote"},
 			{ID: "link-faq", Title: "Process, Timelines & FAQ", Subtitle: "How we work, revision policy & post-launch support", Icon: "help", Tone: "sky", Href: "https://example.com/faq"},
 			{ID: "link-website", Title: "Visit Official Website", Subtitle: "vervedigital.co — Full company overview & reviews", Icon: "globe", Tone: "rose", Href: "https://example.com"},
+		},
+		Brochure: model.BrochureConfig{
+			Eyebrow:     "Service Deck & Pricing PDF",
+			Title:       "Get our 2026 Service Catalog",
+			Description: "Receive our full capabilities overview, timelines, and package rates directly in your inbox.",
+			Placeholder: "name@company.com",
+			ButtonText:  "Send PDF",
 		},
 		Theme: model.ThemeConfig{
 			StyleMode:   "bold",
